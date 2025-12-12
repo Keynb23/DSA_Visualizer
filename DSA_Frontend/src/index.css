@@ -1,0 +1,126 @@
+/* 1. Global Variables & Color Definitions */
+
+:root {
+    /* Base Global Settings */
+    --FS: 16px; /* Base Font Size */
+    --FF: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    --BR: 8px; /* Border Radius */
+
+    /* Light Mode Default (Active by default) */
+    --BG: #f7f7f7;        /* Background Color (very light gray) */
+    --BG2: #ffffff;       /* Secondary Background (e.g., card/sidebar) */
+    --FC: #1f1f1f;        /* Font Color (dark almost black) */
+    --SC: #222222;        /* Secondary Text Color (light gray) */
+    --AC: #60a5fa;        /* Accent Color (bold blue) */
+    --AS: #3b82f6;        /* Accent Shade (for hover/active) */
+    --SHD: rgba(0, 0, 0, 0.08); /* Box Shadow Light */
+
+    /* Dynamic Gradient - Base Colors (Light) */
+    --G1: #c8d8f0;        /* Light Blue-Gray */
+    --G2: #e0f0d8;        /* Light Green-Gray */
+    --G3: #f5e6cf;        /* Light Beige */
+}
+
+/* Dark Mode Overrides */
+[data-theme='dark'] {
+    --BG: #121212;        /* Background Color (deep dark gray) */
+    --BG2: #1e1e1e;       /* Secondary Background (darker card/sidebar) */
+    --FC: #e0e0e0;        /* Font Color (light gray) */
+    --SC: #a0a0a0;        /* Secondary Text Color (medium gray) */
+    --AC: #60a5fa;        /* Accent Color (bold blue - same for visibility) */
+    --AS: #3b82f6;        /* Accent Shade (for hover/active) */
+    --SHD: rgba(255, 255, 255, 0.1); /* Box Shadow Dark */
+
+    /* Dynamic Gradient - Base Colors (Dark) */
+    --G1: #1a2a40;        /* Dark Navy */
+    --G2: #2a1a40;        /* Dark Purple */
+    --G3: #401a2a;        /* Dark Maroon */
+}
+
+/* 2. Base HTML and Body Resets */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--FS);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--FF);
+    color: var(--FC);
+    background-color: var(--BG);
+    min-height: 100vh; /* Ensure full viewport height */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Smooth theme transition */
+
+    /* Applying the Dynamic Gradient */
+    background: linear-gradient(
+        -45deg,
+        var(--G1),
+        var(--G2),
+        var(--G3)
+    );
+    background-size: 300% 300%; /* Stretch gradient to enable dynamic movement */
+    animation: gradient-animation 15s ease infinite; /* Apply animation */
+}
+
+/* Keyframes for the Subtle Dynamic Gradient */
+@keyframes gradient-animation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* 3. Typography and General Elements */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--FC);
+    margin: 0.8em 0 0.4em;
+    font-weight: 700; /* Bold titles */
+}
+
+p {
+    line-height: 1.6;
+    margin-bottom: 1em;
+    color: var(--SC); /* Use secondary color for body text */
+}
+
+/* Links */
+a {
+    color: var(--AC);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--AS);
+    text-decoration: underline;
+}
+
+/* List Reset */
+ul, ol {
+    list-style: none;
+}
+
+/* 4. Utility Classes (Suggested) */
+
+.card {
+    background-color: var(--BG2);
+    border-radius: var(--BR);
+    box-shadow: 0 4px 12px var(--SHD);
+    padding: 20px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
