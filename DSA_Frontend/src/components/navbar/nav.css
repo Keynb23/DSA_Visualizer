@@ -1,0 +1,120 @@
+/* 1. Base NavBar Container */
+.NavBar-Wrapper {
+    width: 250px; /* Fixed width for a persistent sidebar navigation */
+    min-height: 100vh; /* Ensures it spans the full height of the parent App-Wrapper */
+    padding: 25px 20px;
+    background-color: var(--BG2);
+    border-right: 1px solid var(--SHD); /* Subtle separator line */
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease;
+}
+
+/* 2. Logo and Header */
+.NavLogo {
+    font-size: 1.5rem;
+    font-weight: 800; /* Bold */
+    color: var(--AC); /* Use accent color for brand pop */
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--SHD);
+}
+
+/* 3. Main Navigation List */
+.NavList {
+    flex-grow: 1; /* Allows the list to take up available space */
+}
+
+.NavItems {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Space between the main categories (Algorithms, Data Structures) */
+}
+
+/* 4. Top-Level Dropdown Items (e.g., "Algorithms") */
+.NavSubItems > a {
+    display: block;
+    padding: 10px 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--FC);
+    border-radius: var(--BR);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.NavSubItems > a:hover {
+    background-color: var(--AS); /* Accent shade for subtle hover */
+    color: var(--BG2); /* White text on hover */
+    text-decoration: none;
+}
+
+/* 5. Dropdown Logic (Multi-Column Nested Dropdown) */
+.DropdownParent {
+    position: relative;
+}
+
+/* The actual dropdown panel */
+.NestedDropdown {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 0; /* Align with the parent item */
+    left: 100%; /* Position it immediately to the right of the NavBar */
+    width: 600px; /* Wide enough for multi-column layout */
+    padding: 20px;
+    background-color: var(--BG2);
+    border-radius: var(--BR);
+    box-shadow: 0 10px 30px var(--SHD);
+    z-index: 100; /* Ensure it floats above content */
+    opacity: 0;
+    transform: translateX(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    
+    /* Layout for the nested sections (Sorting, Searching, etc.) */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns for better organization */
+    gap: 20px;
+}
+
+/* Show the dropdown on hover of the parent list item */
+.DropdownParent:hover > .NestedDropdown {
+    display: grid; /* We use grid here, so we must switch from hidden to grid */
+    opacity: 1;
+    transform: translateX(20px); /* Slightly move it further out for a slick effect */
+}
+
+/* 6. Nested Section Styles (e.g., "Sorting") */
+.NestedDropdownSection {
+    margin-bottom: 10px;
+}
+
+.NestedDropdownSection > strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--AC); /* Accent color for section headings */
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px dotted var(--SC); /* Subtle line under category name */
+}
+
+/* 7. Individual Link Items (inside NavDropdown component) */
+.DropdownContent {
+    padding-top: 5px;
+}
+
+.DropdownItem {
+    margin-bottom: 3px;
+}
+
+.DropdownItem a {
+    display: block;
+    padding: 5px 0;
+    font-size: 0.95rem;
+    color: var(--SC);
+    transition: color 0.2s ease;
+}
+
+.DropdownItem a:hover {
+    color: var(--AC); /* Highlight link on hover */
+    text-decoration: none;
+}

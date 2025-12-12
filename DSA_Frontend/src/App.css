@@ -1,0 +1,23 @@
+.App-Wrapper {
+    /* Layout Properties */
+    display: flex;
+    position: relative;
+    min-height: 100vh; /* Ensures the wrapper spans the entire viewport height */
+    width: 100%;       /* Ensures the wrapper spans the entire viewport width */
+    
+    /* Aesthetic Properties (Sleek/Modern) */
+    background-color: var(--BG2); /* Uses the secondary background color for the main app area */
+    border-radius: var(--BR);    /* Inherits the global border radius for rounded edges */
+    overflow: hidden;            /* Prevents content from overflowing rounded corners */
+    margin: 20px;                /* Creates a slight "floating" effect from the body gradient */
+    box-shadow: 0 10px 30px var(--SHD); /* Adds noticeable elevation (shadow) */
+}
+
+/* A style for the main content area is crucial. 
+  This div will sit next to the NavBar and take up all remaining space.
+*/
+.Main-Content {
+    flex-grow: 1; /* Allows this area to fill the remaining horizontal space */
+    padding: 20px;
+    overflow-y: auto; /* Allows content within the main area to scroll if needed */
+}
